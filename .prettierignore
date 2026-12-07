@@ -1,0 +1,7 @@
+node_modules/
+vendor/
+storage/
+bootstrap/cache/
+public/build/
+composer.lock
+package-lock.json

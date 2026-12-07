@@ -12,7 +12,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
 
     public function run(): void
     {
-        // Загружаем существующие ID
         $categories = DB::table('vacancy_categories')->get();
         foreach ($categories as $cat) {
             $this->idByExternalId[$cat->external_id] = $cat->id;
@@ -39,15 +38,13 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
         if ($parent === null) {
             return null;
         }
+
         return $this->idByExternalId[$parent->value] ?? null;
     }
 
     private function getHierarchyUpdates(): array
     {
         return [
-            // ==========================================
-            // РАЗРАБОТКА (сохраняем вашу логику)
-            // ==========================================
             HabrCategory::SOFTWARE_ARCHITECT->value => [
                 'parent_id' => null,
                 'level' => 0,
@@ -64,7 +61,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
                 'sort_order' => 3,
             ],
 
-            // Ведущие специалисты (уровень 1)
             HabrCategory::SYSTEM_ENGINEER->value => [
                 'parent_id' => $this->getParentId(HabrCategory::SOFTWARE_ARCHITECT),
                 'level' => 1,
@@ -86,7 +82,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
                 'sort_order' => 4,
             ],
 
-            // Разработчики (уровень 2)
             HabrCategory::BACKEND_DEVELOPER->value => [
                 'parent_id' => $this->getParentId(HabrCategory::SOFTWARE_ARCHITECT),
                 'level' => 2,
@@ -133,7 +128,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
                 'sort_order' => 9,
             ],
 
-            // Узкие специалисты (уровень 3)
             HabrCategory::WEB_DEVELOPER->value => [
                 'parent_id' => $this->getParentId(HabrCategory::BACKEND_DEVELOPER),
                 'level' => 3,
@@ -150,9 +144,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
                 'sort_order' => 3,
             ],
 
-            // ==========================================
-            // ТЕСТИРОВАНИЕ
-            // ==========================================
             HabrCategory::QA_DIRECTOR->value => [
                 'parent_id' => null,
                 'level' => 0,
@@ -199,9 +190,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
                 'sort_order' => 99,
             ],
 
-            // ==========================================
-            // АНАЛИТИКА
-            // ==========================================
             HabrCategory::SYSTEMS_ANALYST->value => [
                 'parent_id' => null,
                 'level' => 0,
@@ -273,9 +261,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
                 'sort_order' => 99,
             ],
 
-            // ==========================================
-            // ДИЗАЙН
-            // ==========================================
             HabrCategory::ART_DIRECTOR->value => [
                 'parent_id' => null,
                 'level' => 0,
@@ -357,9 +342,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
                 'sort_order' => 99,
             ],
 
-            // ==========================================
-            // МЕНЕДЖМЕНТ
-            // ==========================================
             HabrCategory::PROGRAM_MANAGER->value => [
                 'parent_id' => null,
                 'level' => 0,
@@ -406,9 +388,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
                 'sort_order' => 99,
             ],
 
-            // ==========================================
-            // ТОП-МЕНЕДЖМЕНТ
-            // ==========================================
             HabrCategory::CEO->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 1],
             HabrCategory::CTO->value => ['parent_id' => $this->getParentId(HabrCategory::CEO), 'level' => 1, 'sort_order' => 1],
             HabrCategory::CPO->value => ['parent_id' => $this->getParentId(HabrCategory::CEO), 'level' => 1, 'sort_order' => 2],
@@ -418,9 +397,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
             HabrCategory::CIO->value => ['parent_id' => $this->getParentId(HabrCategory::CTO), 'level' => 2, 'sort_order' => 1],
             HabrCategory::HR_DIRECTOR->value => ['parent_id' => $this->getParentId(HabrCategory::CEO), 'level' => 1, 'sort_order' => 6],
 
-            // ==========================================
-            // HR
-            // ==========================================
             HabrCategory::HR_MANAGER->value => [
                 'parent_id' => $this->getParentId(HabrCategory::HR_DIRECTOR),
                 'level' => 1,
@@ -467,9 +443,6 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
                 'sort_order' => 99,
             ],
 
-            // ==========================================
-            // Остальные категории (без изменений - parent = null)
-            // ==========================================
             HabrCategory::DEVOPS->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 1],
             HabrCategory::SYSTEM_ADMIN->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 2],
             HabrCategory::SERVER_ADMIN->value => ['parent_id' => $this->getParentId(HabrCategory::SYSTEM_ADMIN), 'level' => 1, 'sort_order' => 1],
@@ -487,21 +460,65 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
             HabrCategory::SUPPORT_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::SUPPORT_MANAGER), 'level' => 2, 'sort_order' => 1],
             HabrCategory::SUPPORT_ANALYST->value => ['parent_id' => $this->getParentId(HabrCategory::SUPPORT_MANAGER), 'level' => 2, 'sort_order' => 2],
             HabrCategory::CUSTOMER_SERVICE_DIRECTOR->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 2],
-            HabrCategory::CUSTOMER_SERVICE_MANAGER->value => ['parent_id' => $this->getParentId(HabrCategory::CUSTOMER_SERVICE_DIRECTOR), 'level' => 1, 'sort_order' => 1],
+            HabrCategory::CUSTOMER_SERVICE_MANAGER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CUSTOMER_SERVICE_DIRECTOR),
+                'level' => 1,
+                'sort_order' => 1,
+            ],
             HabrCategory::MODERATOR->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 3],
             HabrCategory::SUPPORT_OTHER->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 99],
 
             HabrCategory::MARKETING_DIRECTOR->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 1],
-            HabrCategory::MARKETING_MANAGER->value => ['parent_id' => $this->getParentId(HabrCategory::MARKETING_DIRECTOR), 'level' => 1, 'sort_order' => 1],
-            HabrCategory::MARKETING_ANALYST->value => ['parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER), 'level' => 2, 'sort_order' => 1],
-            HabrCategory::SEO_SPECIALIST->value => ['parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER), 'level' => 2, 'sort_order' => 2],
-            HabrCategory::SMM_SPECIALIST->value => ['parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER), 'level' => 2, 'sort_order' => 3],
-            HabrCategory::TARGETOLOGIST->value => ['parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER), 'level' => 2, 'sort_order' => 4],
-            HabrCategory::PR_MANAGER->value => ['parent_id' => $this->getParentId(HabrCategory::MARKETING_DIRECTOR), 'level' => 1, 'sort_order' => 2],
-            HabrCategory::DEVREL->value => ['parent_id' => $this->getParentId(HabrCategory::MARKETING_DIRECTOR), 'level' => 1, 'sort_order' => 3],
-            HabrCategory::PPC_SPECIALIST->value => ['parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER), 'level' => 2, 'sort_order' => 5],
-            HabrCategory::DIRECOLOGIST->value => ['parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER), 'level' => 2, 'sort_order' => 6],
-            HabrCategory::ORM_SPECIALIST->value => ['parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER), 'level' => 2, 'sort_order' => 7],
+            HabrCategory::MARKETING_MANAGER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::MARKETING_DIRECTOR),
+                'level' => 1,
+                'sort_order' => 1,
+            ],
+            HabrCategory::MARKETING_ANALYST->value => [
+                'parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER),
+                'level' => 2,
+                'sort_order' => 1,
+            ],
+            HabrCategory::SEO_SPECIALIST->value => [
+                'parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER),
+                'level' => 2,
+                'sort_order' => 2,
+            ],
+            HabrCategory::SMM_SPECIALIST->value => [
+                'parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER),
+                'level' => 2,
+                'sort_order' => 3,
+            ],
+            HabrCategory::TARGETOLOGIST->value => [
+                'parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER),
+                'level' => 2,
+                'sort_order' => 4,
+            ],
+            HabrCategory::PR_MANAGER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::MARKETING_DIRECTOR),
+                'level' => 1,
+                'sort_order' => 2,
+            ],
+            HabrCategory::DEVREL->value => [
+                'parent_id' => $this->getParentId(HabrCategory::MARKETING_DIRECTOR),
+                'level' => 1,
+                'sort_order' => 3,
+            ],
+            HabrCategory::PPC_SPECIALIST->value => [
+                'parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER),
+                'level' => 2,
+                'sort_order' => 5,
+            ],
+            HabrCategory::DIRECOLOGIST->value => [
+                'parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER),
+                'level' => 2,
+                'sort_order' => 6,
+            ],
+            HabrCategory::ORM_SPECIALIST->value => [
+                'parent_id' => $this->getParentId(HabrCategory::MARKETING_MANAGER),
+                'level' => 2,
+                'sort_order' => 7,
+            ],
             HabrCategory::MARKETING_OTHER->value => [ 'parent_id' => null, 'level' => 0, 'sort_order' => 99],
 
             HabrCategory::CONTENT_DIRECTOR->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 1],
@@ -523,15 +540,51 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
             HabrCategory::SALES_OTHER->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 99],
 
             HabrCategory::INFO_SEC_ARCHITECT->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 1],
-            HabrCategory::INFO_SEC_SPECIALIST->value => ['parent_id' => $this->getParentId(HabrCategory::INFO_SEC_ARCHITECT), 'level' => 1, 'sort_order' => 1],
-            HabrCategory::SECURITY_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST), 'level' => 2, 'sort_order' => 1],
-            HabrCategory::PENTESTER->value => ['parent_id' => $this->getParentId(HabrCategory::SECURITY_ENGINEER), 'level' => 3, 'sort_order' => 1],
-            HabrCategory::APPSEC_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST), 'level' => 2, 'sort_order' => 2],
-            HabrCategory::SOC_ANALYST->value => ['parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST), 'level' => 2, 'sort_order' => 3],
-            HabrCategory::SECURITY_ADMIN->value => ['parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST), 'level' => 2, 'sort_order' => 4],
-            HabrCategory::REVERSE_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::SECURITY_ENGINEER), 'level' => 3, 'sort_order' => 2],
-            HabrCategory::NLP_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST), 'level' => 2, 'sort_order' => 5],
-            HabrCategory::ANTIFRAUD_ANALYST->value => ['parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST), 'level' => 2, 'sort_order' => 6],
+            HabrCategory::INFO_SEC_SPECIALIST->value => [
+                'parent_id' => $this->getParentId(HabrCategory::INFO_SEC_ARCHITECT),
+                'level' => 1,
+                'sort_order' => 1,
+            ],
+            HabrCategory::SECURITY_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST),
+                'level' => 2,
+                'sort_order' => 1,
+            ],
+            HabrCategory::PENTESTER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::SECURITY_ENGINEER),
+                'level' => 3,
+                'sort_order' => 1,
+            ],
+            HabrCategory::APPSEC_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST),
+                'level' => 2,
+                'sort_order' => 2,
+            ],
+            HabrCategory::SOC_ANALYST->value => [
+                'parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST),
+                'level' => 2,
+                'sort_order' => 3,
+            ],
+            HabrCategory::SECURITY_ADMIN->value => [
+                'parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST),
+                'level' => 2,
+                'sort_order' => 4,
+            ],
+            HabrCategory::REVERSE_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::SECURITY_ENGINEER),
+                'level' => 3,
+                'sort_order' => 2,
+            ],
+            HabrCategory::NLP_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST),
+                'level' => 2,
+                'sort_order' => 5,
+            ],
+            HabrCategory::ANTIFRAUD_ANALYST->value => [
+                'parent_id' => $this->getParentId(HabrCategory::INFO_SEC_SPECIALIST),
+                'level' => 2,
+                'sort_order' => 6,
+            ],
             HabrCategory::SECURITY_OTHER->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 99],
 
             HabrCategory::ML_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::DATA_SCIENTIST), 'level' => 1, 'sort_order' => 1],
@@ -548,16 +601,56 @@ class UpdateVacancyCategoriesHierarchySeeder extends Seeder
             HabrCategory::NOCODE_OTHER->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 99],
 
             HabrCategory::CHIEF_PROJECT_ENGINEER->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 1],
-            HabrCategory::DESIGN_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER), 'level' => 1, 'sort_order' => 1],
-            HabrCategory::MECHANICAL_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER), 'level' => 1, 'sort_order' => 2],
-            HabrCategory::ELECTRONICS_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER), 'level' => 1, 'sort_order' => 3],
-            HabrCategory::POWER_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER), 'level' => 1, 'sort_order' => 4],
-            HabrCategory::ELECTRICAL_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER), 'level' => 1, 'sort_order' => 5],
-            HabrCategory::QUALITY_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER), 'level' => 1, 'sort_order' => 6],
-            HabrCategory::COMMISSIONING_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER), 'level' => 1, 'sort_order' => 7],
-            HabrCategory::MAINTENANCE_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER), 'level' => 1, 'sort_order' => 8],
-            HabrCategory::HSE_ENGINEER->value => ['parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER), 'level' => 1, 'sort_order' => 9],
-            HabrCategory::TECHNICAL_SUPERVISION->value => ['parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER), 'level' => 1, 'sort_order' => 10],
+            HabrCategory::DESIGN_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER),
+                'level' => 1,
+                'sort_order' => 1,
+            ],
+            HabrCategory::MECHANICAL_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER),
+                'level' => 1,
+                'sort_order' => 2,
+            ],
+            HabrCategory::ELECTRONICS_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER),
+                'level' => 1,
+                'sort_order' => 3,
+            ],
+            HabrCategory::POWER_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER),
+                'level' => 1,
+                'sort_order' => 4,
+            ],
+            HabrCategory::ELECTRICAL_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER),
+                'level' => 1,
+                'sort_order' => 5,
+            ],
+            HabrCategory::QUALITY_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER),
+                'level' => 1,
+                'sort_order' => 6,
+            ],
+            HabrCategory::COMMISSIONING_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER),
+                'level' => 1,
+                'sort_order' => 7,
+            ],
+            HabrCategory::MAINTENANCE_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER),
+                'level' => 1,
+                'sort_order' => 8,
+            ],
+            HabrCategory::HSE_ENGINEER->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER),
+                'level' => 1,
+                'sort_order' => 9,
+            ],
+            HabrCategory::TECHNICAL_SUPERVISION->value => [
+                'parent_id' => $this->getParentId(HabrCategory::CHIEF_PROJECT_ENGINEER),
+                'level' => 1,
+                'sort_order' => 10,
+            ],
             HabrCategory::RESEARCH_SCIENTIST->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 2],
             HabrCategory::MANUFACTURING_OTHER->value => ['parent_id' => null, 'level' => 0, 'sort_order' => 99],
         ];

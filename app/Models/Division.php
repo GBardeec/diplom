@@ -15,9 +15,6 @@ class Division extends Model
         'href',
     ];
 
-    /**
-     * Связь с вакансиями (многие ко многим)
-     */
     public function vacancies(): BelongsToMany
     {
         return $this->belongsToMany(Vacancy::class, 'division_vacancy')

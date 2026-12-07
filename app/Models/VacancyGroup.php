@@ -19,9 +19,6 @@ class VacancyGroup extends Model
         'sort_order' => 'integer',
     ];
 
-    /**
-     * Категории, принадлежащие этой группе
-     */
     public function categories(): HasMany
     {
         return $this->hasMany(VacancyCategory::class, 'group_id');

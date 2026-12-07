@@ -9,27 +9,36 @@ use App\Models\VacancyCategory;
 use App\Models\VacancyGroup;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class RecommendationController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
         return $this->page();
     }
 
-    public function show(string $reportUuid)
+    public function show(string $reportUuid): Response
     {
         return $this->page($reportUuid);
     }
 
-    private function page(?string $reportUuid = null)
+    private function page(?string $reportUuid = null): Response
     {
         return Inertia::render('Recommendations/Index', [
             'skills' => Skill::orderBy('title')->get(['id', 'title']),
             'groups' => VacancyGroup::orderBy('sort_order')->get(['id', 'title']),
             'popularSkillIds' => $this->popularSkillIds(),
             'popularSkillIdsByGroup' => $this->popularSkillIdsByGroup(),
-            'categories' => VacancyCategory::orderBy('title')->get(['id', 'group_id', 'parent_id', 'title', 'market_level', 'market_salary_median', 'market_salary_sample_size']),
+            'categories' => VacancyCategory::orderBy('title')->get([
+                'id',
+                'group_id',
+                'parent_id',
+                'title',
+                'market_level',
+                'market_salary_median',
+                'market_salary_sample_size',
+            ]),
             'qualifications' => Qualification::orderBy('id')->get(['id', 'title']),
             'locations' => Location::orderBy('title')->get(['id', 'title']),
             'reportUuid' => $reportUuid,

@@ -1,13 +1,12 @@
 <?php
 
+use App\Services\CareerMapService;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use App\Services\CareerMapService;
 
-return new class extends Migration
-{
+return new class () extends Migration {
     public function up(): void
     {
         Schema::create('vacancy_category_vacancy', function (Blueprint $table) {

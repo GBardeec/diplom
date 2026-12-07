@@ -4,5 +4,5 @@ namespace App\Services\Parse\Interfaces;
 
 interface ParserInterface
 {
-    public function handle();
+    public function handle(): void;
 }

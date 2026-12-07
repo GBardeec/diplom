@@ -2,213 +2,191 @@
 
 namespace App\Enums;
 
-/**
- * Категории профессий Хабр Карьеры
- * Источник: https://career.habr.com
- */
 enum HabrCategory: int
 {
-    // Разработка (group_id: 1)
-    case BACKEND_DEVELOPER = 2;           // Бэкенд разработчик
-    case FRONTEND_DEVELOPER = 3;          // Фронтенд разработчик
-    case FULLSTACK_DEVELOPER = 4;         // Фулстек разработчик
-    case WEB_DEVELOPER = 82;              // Веб-разработчик
-    case APPLICATION_DEVELOPER = 72;      // Разработчик приложений
-    case MOBILE_DEVELOPER = 5;            // Разработчик мобильных приложений
-    case RELEASE_MANAGER = 75;            // Релиз менеджер
-    case GAME_DEVELOPER = 6;              // Разработчик игр
-    case DESKTOP_DEVELOPER = 1;           // Десктоп разработчик
-    case DATABASE_DEVELOPER = 77;         // Разработчик баз данных
-    case EMBEDDED_ENGINEER = 7;           // Инженер встраиваемых систем
-    case HTML_CODER = 83;                 // HTML-верстальщик
-    case C1_DEVELOPER = 84;               // Программист 1С
-    case SOFTWARE_ARCHITECT = 73;         // Архитектор ПО
-    case SYSTEM_ENGINEER = 8;             // Системный инженер
-    case ERP_DEVELOPER = 85;              // ERP-программист
-    case DATABASE_ARCHITECT = 86;         // Архитектор БД
-    case HARDWARE_ENGINEER = 188;         // Инженер электронных устройств
-    case C1_ARCHITECT = 178;              // Архитектор 1С
-    case DEV_OTHER = 106;                 // Другое (Разработка)
+    case BACKEND_DEVELOPER = 2;
+    case FRONTEND_DEVELOPER = 3;
+    case FULLSTACK_DEVELOPER = 4;
+    case WEB_DEVELOPER = 82;
+    case APPLICATION_DEVELOPER = 72;
+    case MOBILE_DEVELOPER = 5;
+    case RELEASE_MANAGER = 75;
+    case GAME_DEVELOPER = 6;
+    case DESKTOP_DEVELOPER = 1;
+    case DATABASE_DEVELOPER = 77;
+    case EMBEDDED_ENGINEER = 7;
+    case HTML_CODER = 83;
+    case C1_DEVELOPER = 84;
+    case SOFTWARE_ARCHITECT = 73;
+    case SYSTEM_ENGINEER = 8;
+    case ERP_DEVELOPER = 85;
+    case DATABASE_ARCHITECT = 86;
+    case HARDWARE_ENGINEER = 188;
+    case C1_ARCHITECT = 178;
+    case DEV_OTHER = 106;
 
-    // Тестирование (group_id: 2)
-    case MANUAL_TESTER = 12;              // Инженер по ручному тестированию
-    case AUTO_TESTER = 10;                // Инженер по автоматизации тестирования
-    case QA_ENGINEER = 13;                // Инженер по обеспечению качества
-    case UX_TESTER = 87;                  // UX-тестировщик
-    case PERFORMANCE_TESTER = 11;         // Инженер по производительности
-    case QA_ANALYST = 14;                 // Аналитик по обеспечению качества
-    case QA_MANAGER = 15;                 // Менеджер по обеспечению качества
-    case QA_DIRECTOR = 16;                // Директор по обеспечению качества
-    case QA_OTHER = 107;                  // Другое (Тестирование)
+    case MANUAL_TESTER = 12;
+    case AUTO_TESTER = 10;
+    case QA_ENGINEER = 13;
+    case UX_TESTER = 87;
+    case PERFORMANCE_TESTER = 11;
+    case QA_ANALYST = 14;
+    case QA_MANAGER = 15;
+    case QA_DIRECTOR = 16;
+    case QA_OTHER = 107;
 
-    // Аналитика (group_id: 6)
-    case MOBILE_ANALYST = 98;             // Аналитик мобильных приложений
-    case SYSTEMS_ANALYST = 41;            // Системный аналитик
-    case BUSINESS_ANALYST = 42;           // Бизнес-аналитик
-    case DATA_ANALYST = 43;               // Аналитик по данным
-    case UX_ANALYST = 168;                // UX-аналитик
-    case GAME_ANALYST = 99;               // Гейм-аналитик
-    case DATA_ENGINEER = 76;              // Инженер по данным
-    case SOFTWARE_ANALYST = 96;           // Программный аналитик
-    case PRODUCT_ANALYST = 97;            // Продуктовый аналитик
-    case BI_DEVELOPER = 95;               // BI-разработчик
-    case WEB_ANALYST = 100;               // Веб-аналитик
-    case C1_ANALYST = 133;                // Аналитик 1С
-    case ANALYTICS_OTHER = 111;           // Другое (Аналитика)
+    case MOBILE_ANALYST = 98;
+    case SYSTEMS_ANALYST = 41;
+    case BUSINESS_ANALYST = 42;
+    case DATA_ANALYST = 43;
+    case UX_ANALYST = 168;
+    case GAME_ANALYST = 99;
+    case DATA_ENGINEER = 76;
+    case SOFTWARE_ANALYST = 96;
+    case PRODUCT_ANALYST = 97;
+    case BI_DEVELOPER = 95;
+    case WEB_ANALYST = 100;
+    case C1_ANALYST = 133;
+    case ANALYTICS_OTHER = 111;
 
-    // Дизайн (group_id: 4)
-    case PRODUCT_DESIGNER = 94;           // Продуктовый дизайнер
-    case UI_UX_DESIGNER = 23;             // UI/UX дизайнер
-    case WEB_DESIGNER = 24;               // Веб дизайнер
-    case GRAPHIC_DESIGNER = 30;           // Графический дизайнер
-    case APP_DESIGNER = 25;               // Дизайнер приложений
-    case ILLUSTRATOR = 27;                // Дизайнер иллюстратор
-    case GAME_DESIGNER = 26;              // Дизайнер игр
-    case NARRATIVE_DESIGNER = 90;         // Нарративный дизайнер
-    case MOTION_DESIGNER = 28;            // Моушен дизайнер
-    case ANIMATOR_3D = 91;                // 3d-аниматор
-    case FLASH_ANIMATOR = 92;             // Flash-аниматор
-    case MODELER_3D = 29;                 // 3d моделлер
-    case COMPUTER_GRAPHICS_ARTIST = 93;   // Художник компьютерной графики
-    case VUI_DESIGNER = 122;              // VUI-дизайнер
-    case ART_DIRECTOR = 31;               // Арт директор
-    case DESIGN_OTHER = 109;              // Другое (Дизайн)
+    case PRODUCT_DESIGNER = 94;
+    case UI_UX_DESIGNER = 23;
+    case WEB_DESIGNER = 24;
+    case GRAPHIC_DESIGNER = 30;
+    case APP_DESIGNER = 25;
+    case ILLUSTRATOR = 27;
+    case GAME_DESIGNER = 26;
+    case NARRATIVE_DESIGNER = 90;
+    case MOTION_DESIGNER = 28;
+    case ANIMATOR_3D = 91;
+    case FLASH_ANIMATOR = 92;
+    case MODELER_3D = 29;
+    case COMPUTER_GRAPHICS_ARTIST = 93;
+    case VUI_DESIGNER = 122;
+    case ART_DIRECTOR = 31;
+    case DESIGN_OTHER = 109;
 
-    // Менеджмент (group_id: 5)
-    case PROJECT_MANAGER = 32;            // Менеджер проекта
-    case PROJECT_DIRECTOR = 33;           // Директор проекта
-    case PRODUCT_MANAGER = 34;            // Менеджер продукта
-    case SCRUM_MASTER = 119;              // Scrum-мастер
-    case DELIVERY_MANAGER = 185;          // Деливери-менеджер
-    case COMMUNITY_MANAGER = 36;          // Менеджер сообщества
-    case PRODUCT_MARKETING = 186;         // Продуктовый маркетолог
-    case PROGRAM_MANAGER = 37;            // Программный менеджер
-    case MANAGEMENT_OTHER = 110;          // Другое (Менеджмент)
+    case PROJECT_MANAGER = 32;
+    case PROJECT_DIRECTOR = 33;
+    case PRODUCT_MANAGER = 34;
+    case SCRUM_MASTER = 119;
+    case DELIVERY_MANAGER = 185;
+    case COMMUNITY_MANAGER = 36;
+    case PRODUCT_MARKETING = 186;
+    case PROGRAM_MANAGER = 37;
+    case MANAGEMENT_OTHER = 110;
 
-    // Информационная безопасность (group_id: 13)
-    case PENTESTER = 78;                  // Пентестер
-    case SECURITY_ADMIN = 21;             // Администратор защиты
-    case SOC_ANALYST = 172;               // Аналитик SOC
-    case INFO_SEC_SPECIALIST = 174;       // Специалист по ИБ
-    case REVERSE_ENGINEER = 79;           // Специалист по реверс-инжинирингу
-    case APPSEC_ENGINEER = 173;           // AppSec-инженер
-    case SECURITY_ENGINEER = 80;          // Инженер по безопасности
-    case NLP_ENGINEER = 176;              // NLP-инженер
-    case ANTIFRAUD_ANALYST = 81;          // Антифрод аналитик
-    case INFO_SEC_ARCHITECT = 182;        // Архитектор ИБ
-    case SECURITY_OTHER = 118;            // Другое (ИБ)
+    case PENTESTER = 78;
+    case SECURITY_ADMIN = 21;
+    case SOC_ANALYST = 172;
+    case INFO_SEC_SPECIALIST = 174;
+    case REVERSE_ENGINEER = 79;
+    case APPSEC_ENGINEER = 173;
+    case SECURITY_ENGINEER = 80;
+    case NLP_ENGINEER = 176;
+    case ANTIFRAUD_ANALYST = 81;
+    case INFO_SEC_ARCHITECT = 182;
+    case SECURITY_OTHER = 118;
 
-    // Топ-менеджмент (group_id: 49)
-    case HR_DIRECTOR = 63;                // Директор по персоналу
-    case CPO = 35;                        // Директор по продукту (CPO)
-    case CCO = 201;                       // Коммерческий директор (CCO)
-    case COO = 38;                        // Исполнительный директор (COO)
-    case CIO = 70;                        // Директор по информационным технологиям (CIO)
-    case CEO = 39;                        // Генеральный директор (CEO)
-    case CFO = 71;                        // Финансовый директор (CFO)
-    case CTO = 9;                         // Технический директор (CTO)
+    case HR_DIRECTOR = 63;
+    case CPO = 35;
+    case CCO = 201;
+    case COO = 38;
+    case CIO = 70;
+    case CEO = 39;
+    case CFO = 71;
+    case CTO = 9;
 
-    // Искусственный интеллект (group_id: 14)
-    case DATA_SCIENTIST = 44;             // Ученый по данным
-    case ML_ENGINEER = 125;               // ML разработчик
-    case CV_ENGINEER = 177;               // Инженер по компьютерному зрению
-    case PROMPT_ENGINEER = 175;           // Промпт-инженер
-    case AI_OTHER = 126;                  // Другое (ИИ)
+    case DATA_SCIENTIST = 44;
+    case ML_ENGINEER = 125;
+    case CV_ENGINEER = 177;
+    case PROMPT_ENGINEER = 175;
+    case AI_OTHER = 126;
 
-    // Поддержка (group_id: 7)
-    case SUPPORT_ENGINEER = 49;           // Инженер технической поддержки
-    case SUPPORT_MANAGER = 45;            // Менеджер технической поддержки
-    case SUPPORT_DIRECTOR = 46;           // Директор технической поддержки
-    case SUPPORT_ANALYST = 50;            // Аналитик технической поддержки
-    case CUSTOMER_SERVICE_MANAGER = 47;   // Менеджер по обслуживанию клиентов
-    case CUSTOMER_SERVICE_DIRECTOR = 48;  // Директор по обслуживанию клиентов
-    case MODERATOR = 101;                 // Модератор
-    case SUPPORT_OTHER = 112;             // Другое (Поддержка)
+    case SUPPORT_ENGINEER = 49;
+    case SUPPORT_MANAGER = 45;
+    case SUPPORT_DIRECTOR = 46;
+    case SUPPORT_ANALYST = 50;
+    case CUSTOMER_SERVICE_MANAGER = 47;
+    case CUSTOMER_SERVICE_DIRECTOR = 48;
+    case MODERATOR = 101;
+    case SUPPORT_OTHER = 112;
 
-    // Производство и строительство (group_id: 50)
-    case DESIGN_ENGINEER = 189;           // Инженер-конструктор / Инженер-проектировщик
-    case MECHANICAL_ENGINEER = 190;       // Сервисный инженер / Инженер-механик
-    case COMMISSIONING_ENGINEER = 191;    // Инженер ПНР
-    case QUALITY_ENGINEER = 192;          // Инженер по качеству
-    case HSE_ENGINEER = 193;              // Инженер по охране труда и технике безопасности
-    case MAINTENANCE_ENGINEER = 194;      // Инженер по эксплуатации
-    case ELECTRONICS_ENGINEER = 195;      // Инженер-электронщик
-    case POWER_ENGINEER = 196;            // Инженер-энергетик
-    case RESEARCH_SCIENTIST = 197;        // Научный специалист, исследователь
-    case ELECTRICAL_ENGINEER = 202;       // Инженер-электрик
-    case CHIEF_PROJECT_ENGINEER = 198;    // Главный инженер проекта
-    case TECHNICAL_SUPERVISION = 199;     // Инженер ПТО / Инженер-сметчик
-    case MANUFACTURING_OTHER = 200;       // Другое (Производство)
+    case DESIGN_ENGINEER = 189;
+    case MECHANICAL_ENGINEER = 190;
+    case COMMISSIONING_ENGINEER = 191;
+    case QUALITY_ENGINEER = 192;
+    case HSE_ENGINEER = 193;
+    case MAINTENANCE_ENGINEER = 194;
+    case ELECTRONICS_ENGINEER = 195;
+    case POWER_ENGINEER = 196;
+    case RESEARCH_SCIENTIST = 197;
+    case ELECTRICAL_ENGINEER = 202;
+    case CHIEF_PROJECT_ENGINEER = 198;
+    case TECHNICAL_SUPERVISION = 199;
+    case MANUFACTURING_OTHER = 200;
 
-    // Маркетинг (group_id: 8)
-    case MARKETING_MANAGER = 51;          // Менеджер по маркетингу
-    case MARKETING_DIRECTOR = 52;         // Директор по маркетингу
-    case MARKETING_ANALYST = 53;          // Маркетинговый аналитик
-    case SEO_SPECIALIST = 102;            // SEO-специалист
-    case SMM_SPECIALIST = 103;            // SMM-специалист
-    case TARGETOLOGIST = 104;             // Таргетолог
-    case DEVREL = 120;                    // Деврел
-    case PR_MANAGER = 121;                // PR-менеджер
-    case PPC_SPECIALIST = 132;            // Контекстолог
-    case DIRECOLOGIST = 131;              // Директолог
-    case ORM_SPECIALIST = 179;            // ORM/SERM-специалист
-    case MARKETING_OTHER = 113;           // Другое (Маркетинг)
+    case MARKETING_MANAGER = 51;
+    case MARKETING_DIRECTOR = 52;
+    case MARKETING_ANALYST = 53;
+    case SEO_SPECIALIST = 102;
+    case SMM_SPECIALIST = 103;
+    case TARGETOLOGIST = 104;
+    case DEVREL = 120;
+    case PR_MANAGER = 121;
+    case PPC_SPECIALIST = 132;
+    case DIRECOLOGIST = 131;
+    case ORM_SPECIALIST = 179;
+    case MARKETING_OTHER = 113;
 
-    // Администрирование (group_id: 3)
-    case DEVOPS = 22;                     // DevOps-инженер
-    case SYSTEM_ADMIN = 17;               // Системный администратор
-    case SERVER_ADMIN = 18;               // Администратор серверов
-    case WIRELESS_ENGINEER = 183;         // Инженер по беспроводным системам
-    case DBA = 19;                        // Администратор баз данных
-    case DATA_CENTER_ENGINEER = 187;      // Инженер ЦОД
-    case NETWORK_ENGINEER = 20;           // Сетевой инженер
-    case SITE_ADMIN = 89;                 // Администратор сайта
-    case MLOPS = 129;                     // MLOps-инженер
-    case SRE = 130;                       // Инженер по доступности сервисов (SRE)
-    case ADMIN_OTHER = 108;               // Другое (Администрирование)
+    case DEVOPS = 22;
+    case SYSTEM_ADMIN = 17;
+    case SERVER_ADMIN = 18;
+    case WIRELESS_ENGINEER = 183;
+    case DBA = 19;
+    case DATA_CENTER_ENGINEER = 187;
+    case NETWORK_ENGINEER = 20;
+    case SITE_ADMIN = 89;
+    case MLOPS = 129;
+    case SRE = 130;
+    case ADMIN_OTHER = 108;
 
-    // Контент (group_id: 10)
-    case UX_WRITER = 171;                 // UX-редактор
-    case TECH_WRITER = 74;                // Технический писатель
-    case CONTENT_WRITER = 59;             // Создатель контента
-    case CONTENT_MANAGER = 60;            // Менеджер по контенту
-    case EDITOR = 184;                    // Редактор
-    case CONTENT_DIRECTOR = 61;           // Директор по контенту
-    case COPYWRITER = 105;                // Копирайтер
-    case CONTENT_OTHER = 115;             // Другое (Контент)
+    case UX_WRITER = 171;
+    case TECH_WRITER = 74;
+    case CONTENT_WRITER = 59;
+    case CONTENT_MANAGER = 60;
+    case EDITOR = 184;
+    case CONTENT_DIRECTOR = 61;
+    case COPYWRITER = 105;
+    case CONTENT_OTHER = 115;
 
-    // Продажи (group_id: 9)
-    case ACCOUNT_MANAGER = 54;            // Менеджер по работе с клиентами
-    case ACCOUNT_DIRECTOR = 55;           // Директор по работе с клиентами
-    case SALES_MANAGER = 56;              // Менеджер по продажам
-    case PRESALE_ENGINEER = 169;          // Пресейл инженер
-    case SALES_DIRECTOR = 57;             // Директор по продажам
-    case PRESALE_MANAGER = 170;           // Пресейл менеджер
-    case SALES_ANALYST = 58;              // Аналитик продаж
-    case SALES_OTHER = 114;               // Другое (Продажи)
+    case ACCOUNT_MANAGER = 54;
+    case ACCOUNT_DIRECTOR = 55;
+    case SALES_MANAGER = 56;
+    case PRESALE_ENGINEER = 169;
+    case SALES_DIRECTOR = 57;
+    case PRESALE_MANAGER = 170;
+    case SALES_ANALYST = 58;
+    case SALES_OTHER = 114;
 
-    // HR (group_id: 11)
-    case HR_MANAGER = 62;                 // Менеджер по персоналу
-    case RECRUITMENT_MANAGER = 64;        // Менеджер по найму
-    case RESEARCHER = 180;                // Ресечер
-    case SOURCER = 181;                   // Сорсер
-    case RECRUITMENT_DIRECTOR = 65;       // Директор по найму
-    case HR_ANALYST = 66;                 // Аналитик по персоналу
-    case HR_TRAINING_MANAGER = 123;       // Менеджер по обучению и развитию
-    case HR_BRAND_MANAGER = 124;          // Менеджер по развитию HR-бренда
-    case HR_OTHER = 116;                  // Другое (HR)
+    case HR_MANAGER = 62;
+    case RECRUITMENT_MANAGER = 64;
+    case RESEARCHER = 180;
+    case SOURCER = 181;
+    case RECRUITMENT_DIRECTOR = 65;
+    case HR_ANALYST = 66;
+    case HR_TRAINING_MANAGER = 123;
+    case HR_BRAND_MANAGER = 124;
+    case HR_OTHER = 116;
 
-    // Офис (group_id: 12)
-    case OFFICE_MANAGER = 67;             // Офис менеджер
-    case ACCOUNTANT = 68;                 // Бухгалтер
-    case LAWYER = 69;                     // Юрист
-    case OFFICE_OTHER = 117;              // Другое (Офис)
+    case OFFICE_MANAGER = 67;
+    case ACCOUNTANT = 68;
+    case LAWYER = 69;
+    case OFFICE_OTHER = 117;
 
-    // Зерокодинг (group_id: 15)
-    case ZEROCODER = 127;                 // Зерокодер
-    case NOCODE_OTHER = 128;              // Другое (Зерокодинг)
+    case ZEROCODER = 127;
+    case NOCODE_OTHER = 128;
 
-    // Метод для получения названия категории на русском
     public function label(): string
     {
         return match($this) {

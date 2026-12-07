@@ -12,13 +12,10 @@ class Parser implements ParserInterface
 {
     public function __construct(protected SkillsDataProvider $skillsDataProvider, protected VacancyDataProvider $vacancyDataProvider, protected CareerMapService $careerMapService)
     {
-
     }
 
-    public function handle()
+    public function handle(): void
     {
-        // Сначала полностью скачиваем данные. Сбой API до сохранения не
-        // затрагивает БД.
         $skills = $this->skillsDataProvider->collect();
         $vacancies = $this->vacancyDataProvider->collectAllCategories();
 

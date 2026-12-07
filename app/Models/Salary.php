@@ -23,9 +23,6 @@ class Salary extends Model
         'to' => 'integer',
     ];
 
-    /**
-     * Связь с вакансией (принадлежит)
-     */
     public function vacancy(): BelongsTo
     {
         return $this->belongsTo(Vacancy::class);

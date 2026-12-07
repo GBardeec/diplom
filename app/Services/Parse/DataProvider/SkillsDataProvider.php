@@ -3,8 +3,8 @@
 namespace App\Services\Parse\DataProvider;
 
 use App\Models\Skill;
-use Illuminate\Support\Facades\Log;
 use Exception;
+use Illuminate\Support\Facades\Log;
 
 class SkillsDataProvider extends AbstractDataProvider
 {
@@ -25,9 +25,6 @@ class SkillsDataProvider extends AbstractDataProvider
     {
         try {
             foreach ($dataToSave as $skillData) {
-                // external_id в исходной схеме не имеет уникального ограничения,
-                // поэтому upsert MySQL мог добавлять дубликаты. Ищем сначала по
-                // ID источника, затем по названию, и обновляем одну запись.
                 $skill = Skill::query()
                     ->where('external_id', $skillData['external_id'])
                     ->first()

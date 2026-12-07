@@ -3,59 +3,23 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\RecommendationReport;
-use App\Services\RecommendationService;
-use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use App\Http\Requests\StoreRecommendationReportRequest;
+use App\Services\Reports\RecommendationReportService;
+use Illuminate\Http\JsonResponse;
 
 class RecommendationReportController extends Controller
 {
-    public function __construct(private readonly RecommendationService $recommendations) {}
-
-    public function store(Request $request)
+    public function __construct(private readonly RecommendationReportService $reports)
     {
-        $input = $this->validated($request);
-        $report = RecommendationReport::create([
-            'report_uuid' => (string) Str::uuid(),
-            // Отчёт открывается по уникальной ссылке; дополнительная привязка
-            // к браузерной сессии для него не нужна.
-            'session_id' => (string) Str::uuid(),
-            'input_data' => $input,
-            'view_count' => 1,
-            'last_viewed_at' => now(),
-        ]);
-
-        return response()->json(['data' => $this->payload($report, $this->recommendations->recommend($input))], 201);
     }
 
-    public function show(string $reportUuid)
+    public function store(StoreRecommendationReportRequest $request): JsonResponse
     {
-        $report = RecommendationReport::where('report_uuid', $reportUuid)->firstOrFail();
-        $report->increment('view_count');
-        $report->update(['last_viewed_at' => now()]);
-        return response()->json(['data' => $this->payload($report, $this->recommendations->recommend($report->input_data))]);
+        return response()->json(['data' => $this->reports->create($request->validated())], 201);
     }
 
-    private function validated(Request $request): array
+    public function show(string $reportUuid): JsonResponse
     {
-        return $request->validate([
-            'commercial_experience' => ['required', 'in:none,up_to_year,one_to_three,three_plus'],
-            'completed_project' => ['required', 'boolean'],
-            'grade_answers' => ['required', 'array', 'size:5'],
-            'grade_answers.*' => ['required', 'integer', 'between:0,3'],
-            'skills' => ['required', 'array', 'min:1', 'max:50'], 'skills.*' => ['integer', 'exists:skills,id'],
-            'group_id' => ['nullable', 'integer', 'exists:vacancy_groups,id'],
-            'category_id' => ['nullable', 'integer', 'exists:vacancy_categories,id'],
-            'qualification_id' => ['nullable', 'integer', 'exists:qualifications,id'],
-        ]);
-    }
-
-    private function payload(RecommendationReport $report, array $result): array
-    {
-        return $result + [
-            'report_uuid' => $report->report_uuid,
-            'report_url' => url('/recommendations/'.$report->report_uuid),
-            'input_data' => $report->input_data,
-        ];
+        return response()->json(['data' => $this->reports->get($reportUuid)]);
     }
 }

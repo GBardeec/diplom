@@ -3,7 +3,7 @@
         <div
             @click="toggleNode"
             class="tree-node-content"
-            :class="{ 'has-children': hasChildren, 'selected': isSelected }"
+            :class="{ 'has-children': hasChildren, selected: isSelected }"
         >
             <div class="flex items-center gap-2 flex-1">
                 <span class="tree-toggle" v-if="hasChildren">
@@ -33,7 +33,6 @@
             </div>
         </div>
 
-        <!-- Дочерние узлы (рекурсия) -->
         <div v-if="hasChildren && isExpanded" class="tree-children">
             <HierarchyNode
                 v-for="child in node.children"
@@ -54,7 +53,7 @@ import { ref, computed } from 'vue';
 const props = defineProps({
     node: { type: Object, required: true },
     level: { type: Number, default: 0 },
-    selectedId: { type: Number, default: null }
+    selectedId: { type: Number, default: null },
 });
 
 const emit = defineEmits(['select', 'show-details']);
@@ -62,7 +61,12 @@ const vacancyFoundLabel = (value) => {
     const count = Number(value) || 0;
     const mod10 = count % 10;
     const mod100 = count % 100;
-    const word = mod10 === 1 && mod100 !== 11 ? 'вакансия' : (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? 'вакансии' : 'вакансий');
+    const word =
+        mod10 === 1 && mod100 !== 11
+            ? 'вакансия'
+            : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
+              ? 'вакансии'
+              : 'вакансий';
     return `${count} ${word} ${mod10 === 1 && mod100 !== 11 ? 'найдена' : 'найдено'}`;
 };
 
@@ -91,17 +95,28 @@ const showDetails = (node) => {
 
 const getNodeIcon = (node) => {
     const icons = {
-        'Архитектор': '🏛️', 'Директор': '👔', 'Менеджер': '📋', 'Разработчик': '💻',
-        'Тестировщик': '🔍', 'Аналитик': '📊', 'Дизайнер': '🎨', 'Инженер': '🔧',
-        'Администратор': '🖥️', 'Программист': '💻', 'DevOps': '⚙️', 'Data Scientist': '🧠',
-        'HR': '👥', 'Маркетолог': '📢', 'Продажи': '💰', 'Поддержка': '🆘'
+        Архитектор: '🏛️',
+        Директор: '👔',
+        Менеджер: '📋',
+        Разработчик: '💻',
+        Тестировщик: '🔍',
+        Аналитик: '📊',
+        Дизайнер: '🎨',
+        Инженер: '🔧',
+        Администратор: '🖥️',
+        Программист: '💻',
+        DevOps: '⚙️',
+        'Data Scientist': '🧠',
+        HR: '👥',
+        Маркетолог: '📢',
+        Продажи: '💰',
+        Поддержка: '🆘',
     };
 
     for (const [key, icon] of Object.entries(icons)) {
         if (node.title?.includes(key)) return icon;
     }
 
-    // Иконки по уровню
     if (node.level === 0) return '👔';
     if (node.level === 1) return '🏛️';
     if (node.level === 2) return '📋';
@@ -117,7 +132,7 @@ const getLevelLabel = (level) => {
         'Руководители отделов',
         'Ведущие специалисты',
         'Специалисты',
-        'Младшие специалисты'
+        'Младшие специалисты',
     ];
     return labels[level] || `Уровень ${level + 1}`;
 };
@@ -129,7 +144,7 @@ const getLevelBadgeClass = (level) => {
         2: 'bg-emerald-600/30 text-emerald-300',
         3: 'bg-yellow-600/30 text-yellow-300',
         4: 'bg-orange-600/30 text-orange-300',
-        5: 'bg-gray-600/30 text-gray-300'
+        5: 'bg-gray-600/30 text-gray-300',
     };
     return classes[level] || 'bg-white/10 text-white/70';
 };
@@ -183,7 +198,6 @@ const formatSalaryValue = (value) => {
     margin-top: 8px;
 }
 
-/* Анимация для раскрытия */
 .tree-children-enter-active,
 .tree-children-leave-active {
     transition: all 0.3s ease;

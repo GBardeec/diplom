@@ -14,9 +14,6 @@ class Qualification extends Model
         'title',
     ];
 
-    /**
-     * Связь с вакансиями (один ко многим)
-     */
     public function vacancies(): HasMany
     {
         return $this->hasMany(Vacancy::class);

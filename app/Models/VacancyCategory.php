@@ -4,8 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class VacancyCategory extends Model
 {
@@ -32,42 +32,27 @@ class VacancyCategory extends Model
         'sort_order' => 'integer',
     ];
 
-    /**
-     * Родительская категория (кто выше по иерархии)
-     */
     public function parent(): BelongsTo
     {
         return $this->belongsTo(VacancyCategory::class, 'parent_id');
     }
 
-    /**
-     * Дочерние категории (кто подчиняется)
-     */
     public function children(): HasMany
     {
         return $this->hasMany(VacancyCategory::class, 'parent_id');
     }
 
-    /**
-     * Группа (отдел) к которой относится категория
-     */
     public function group(): BelongsTo
     {
         return $this->belongsTo(VacancyGroup::class, 'group_id');
     }
 
-    /**
-     * Рекурсивно получить всех потомков
-     */
-    public function descendants()
+    public function descendants(): HasMany
     {
         return $this->children()->with('descendants');
     }
 
-    /**
-     * Рекурсивно получить всех предков
-     */
-    public function ancestors()
+    public function ancestors(): BelongsTo
     {
         return $this->parent()->with('ancestors');
     }
